@@ -77,7 +77,8 @@ services:
       target: development
     container_name: green_power_web
     restart: unless-stopped
-    command: python manage.py runserver 0.0.0.0:8000
+    # Using Daphne ASGI server for WebSocket support
+    command: daphne -b 0.0.0.0 -p 8000 config.asgi:application
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings.development
       - POSTGRES_HOST=postgres
@@ -178,6 +179,8 @@ services:
       - .:/app
     depends_on:
       postgres:
+        condition: service_healthy
+      mongodb:
         condition: service_healthy
       redis:
         condition: service_healthy

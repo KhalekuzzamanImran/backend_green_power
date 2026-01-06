@@ -55,6 +55,8 @@ DJANGO_APPS = [
 ]
 
 THIRD_PARTY_APPS = [
+    'daphne',  # ASGI server for Channels (must be before staticfiles)
+    'channels',
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
@@ -72,7 +74,8 @@ LOCAL_APPS = [
     'apps.users',
 ]
 
-INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+# daphne must come before django.contrib.staticfiles
+INSTALLED_APPS = ['daphne'] + DJANGO_APPS + [app for app in THIRD_PARTY_APPS if app != 'daphne'] + LOCAL_APPS
 
 # =============================================================================
 # MIDDLEWARE
@@ -557,3 +560,21 @@ MQTT_SETTINGS = {
     'KEEPALIVE': env.int('MQTT_KEEPALIVE', default=60),
     'QOS': env.int('MQTT_QOS', default=1),
 }
+
+# =============================================================================
+# DJANGO CHANNELS CONFIGURATION
+# =============================================================================
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            'hosts': [env('REDIS_URL', default='redis://localhost:6379/0')],
+            'capacity': 1500,
+            'expiry': 10,
+        },
+    },
+}
+
+# WebSocket settings
+WEBSOCKET_GRID_DATA_GROUP = 'grid_data_updates'
