@@ -1,0 +1,59 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Git
+.git/
+.gitignore
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment
+.env
+.env.local
+*.local
+
+# Logs
+logs/
+*.log
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# Static/Media (will be generated)
+staticfiles/
+media/
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Tests
+tests/
+htmlcov/
+.coverage
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.docker/
+
+# Misc
+*.bak
+*.tmp
+.DS_Store

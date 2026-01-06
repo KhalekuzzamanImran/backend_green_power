@@ -1,0 +1,27 @@
+{% extends "emails/base.html" %}
+
+{% block title %}Welcome to Green Power{% endblock %}
+
+{% block content %}
+<h2>Welcome to Green Power! 🎉</h2>
+
+<p>Hello {{ user_name }},</p>
+
+<p>We're thrilled to have you on board! Your account has been successfully created and verified.</p>
+
+<p>Here's what you can do next:</p>
+<ul>
+    <li>Complete your profile</li>
+    <li>Explore our features</li>
+    <li>Connect with our community</li>
+</ul>
+
+<div style="text-align: center;">
+    <a href="{{ site_url }}" class="button">Get Started</a>
+</div>
+
+<p>If you have any questions or need assistance, our support team is here to help.</p>
+
+<p>Welcome aboard!</p>
+<p><strong>The Green Power Team</strong></p>
+{% endblock %}

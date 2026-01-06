@@ -1,0 +1,40 @@
+# =============================================================================
+# Base Requirements - Common dependencies for all environments
+# =============================================================================
+
+# Django Core
+Django>=5.0,<6.1
+djangorestframework>=3.14,<4.0
+django-environ>=0.11,<1.0
+django-cors-headers>=4.3,<5.0
+drf-spectacular>=0.27,<1.0
+
+# Database - PostgreSQL
+psycopg2-binary>=2.9,<3.0
+
+# Database - MongoDB
+pymongo>=4.6,<5.0
+motor>=3.3,<4.0
+
+# Cache & Task Queue
+django-redis>=5.4,<6.0
+celery[redis]>=5.3,<6.0
+
+# Security & Authentication
+argon2-cffi>=23.1,<24.0
+djangorestframework-simplejwt>=5.3,<6.0
+
+# Static Files
+whitenoise>=6.6,<7.0
+
+# Health Checks
+django-health-check>=3.17,<4.0
+
+# HTTP
+httpx>=0.26,<1.0
+
+# MQTT
+paho-mqtt>=2.0,<3.0
+
+# Utilities
+python-dateutil>=2.8,<3.0
